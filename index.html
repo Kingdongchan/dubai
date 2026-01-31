@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>두바이 쫀득 쿠키 만들기</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            font-family: sans-serif;
+        }
+        #game-frame { /* New style for the main game frame */
+            width: 1000px;
+            height: 600px;
+            background-color: #ffffff; /* White background for the game area */
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            position: relative; /* For absolute positioning of children */
+        }
+        h1 {
+            color: #333;
+            position: absolute; /* Center the title */
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            margin: 0; /* Remove default margin */
+            /* width: 100%; Removed, let flex items control sizing */
+            display: flex; /* Make h1 a flex container */
+            flex-direction: column; /* Stack children vertically */
+            align-items: center; /* Center children horizontally within h1 */
+        }
+        h1 span { /* Apply font size to individual lines */
+            font-size: 3em;
+            line-height: 1.2; /* Adjust line spacing */
+            white-space: nowrap; /* Prevent line breaks within span */
+        }
+        .title-line-2 {
+            padding-left: 2.5em; /* 두 번째 줄 들여쓰기 */
+        }
+        .button-container {
+            position: absolute; /* Changed from fixed to absolute */
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 10px;
+            font-size: 1.2em;
+            color: white;
+            background-color: #007BFF;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn-how-to {
+            background-color: #6c757d;
+        }
+
+        /* 말풍선 (게임 방법) 스타일 */
+        .how-to-wrapper {
+            position: relative;
+        }
+        .popup {
+            display: none;
+            position: absolute;
+            bottom: 100%; /* 버튼 바로 위에 위치하도록 변경 */
+            right: 0; /* 버튼의 오른쪽 끝에 맞춤 */
+            margin-bottom: 10px; /* 버튼과 팝업 사이 간격 */
+            width: 500px;
+            height: 400px; /* 팝업 높이 조정 */
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: left;
+            overflow: hidden;
+        }
+        .how-to-wrapper:hover .popup {
+            display: block; /* 마우스 오버 시 보이기 */
+        }
+        .video-placeholder {
+            width: 100%;
+            height: 40%; /* 비율 조정: 동영상 자리 더 높게 */
+            background-color: #eee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .instructions {
+            height: 60%; /* 비율 조정: 동영상 자리 늘어난 만큼 줄어듦 */
+            overflow-y: auto; /* 스크롤 기능 */
+            padding: 15px;
+            box-sizing: border-box;
+            font-family: 'Malgun Gothic', sans-serif;
+            font-size: 21px;
+            word-break: break-word; /* 텍스트가 틀 밖으로 나가지 않도록 긴 단어 줄바꿈 */
+        }
+    </style>
+</head>
+<body>
+    <div id="game-frame">
+        <h1><span>두바이 쫀득</span><span class="title-line-2">쿠키 만들기</span></h1>
+
+        <div class="button-container">
+            <a href="/dubiemk" class="btn">게임 시작</a>
+            <div class="how-to-wrapper">
+                <div class="btn btn-how-to">게임 방법</div>
+                <div class="popup">
+                    <!-- 게임 방법 내용은 자바스크립트로 불러옵니다. -->
+                </div>
+            </div>
+        </div>
+    </div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        fetch('howto.html')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.text();
+            })
+            .then(data => {
+                document.querySelector('.popup').innerHTML = data;
+            })
+            .catch(error => {
+                console.error('Error fetching howto.html:', error);
+                document.querySelector('.popup').innerHTML = '<p>게임 방법을 불러오는 데 실패했습니다.</p>';
+            });
+    });
+</script>
+</body>
+</html>
